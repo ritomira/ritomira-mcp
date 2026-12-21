@@ -3,7 +3,7 @@
 
 [日本語](README.ja.md)
 
-Connect your AI app to [Ritomira](https://ritomira.com/en) over MCP. Ask Claude, ChatGPT or another MCP-compatible app to review how your X (Twitter) posts performed, then turn the next ideas into drafts and scheduled posts — without leaving the chat.
+Connect your AI app to [Ritomira](https://ritomira.com/en) over MCP. Ask Claude, ChatGPT or another MCP-compatible app how your posts on Instagram, Threads, Facebook, X and more performed, then turn the next ideas into drafts and scheduled posts — without leaving the chat.
 
 This repository contains **setup instructions and configuration examples only**. The MCP server is hosted by Ritomira; there is nothing to install or run.
 
@@ -13,8 +13,9 @@ This repository contains **setup instructions and configuration examples only**.
 | Transport | Streamable HTTP |
 | Authentication | OAuth (sign in to Ritomira in your browser; no API keys) |
 | Official MCP Registry | [`com.ritomira/ritomira`](https://registry.modelcontextprotocol.io/) |
-| Supported network | X. Instagram, Threads and Facebook Pages are planned. |
-| Plans | Standard or higher. Some analysis (content themes) requires Pro or higher. See [pricing](https://ritomira.com/en/pricing). |
+| Supported networks | Instagram, Threads, Facebook, X, LinkedIn, LINE, Bluesky and Mastodon. YouTube, TikTok and Pinterest are planned. |
+| Website data | Google Analytics (GA4) and Search Console |
+| Plans | Every plan. Free allows 30 calls a day; Solo and Team have no limit. See [pricing](https://ritomira.com/en/pricing). |
 
 ## What you can ask
 
@@ -22,12 +23,13 @@ This repository contains **setup instructions and configuration examples only**.
 - "Show my top posts this month and what they have in common."
 - "When do my posts get the most engagement?"
 - "Draft three posts based on what worked, and schedule the best one for Thursday at 9:00."
+- "Which post sent the most people to my site last month?"
 
 ## Permissions and safety
 
 - **Read-only by default.** A new connection can only read your posts and analytics.
 - **You turn on more yourself.** Drafts, scheduled posts and other actions are enabled per connection in Ritomira's settings. After changing them, reconnect from your AI app.
-- **A person approves actions that cannot be undone.** Replies and follows on X, comment replies, and publishing X Articles are approved by you on a confirmation screen in the AI app, not by the AI. Apps that cannot show that screen cannot perform these actions.
+- **A person approves actions that cannot be undone.** Replies and follows on X, replies to comments on your posts, and publishing an X Article immediately are approved by you on a confirmation screen in the AI app, not by the AI. Apps that cannot show that screen cannot perform these actions.
 - **Disconnect at any time** from Ritomira's settings. The app stops working from its next request.
 
 Details: [Security and data handling](https://ritomira.com/en/security).
@@ -79,7 +81,7 @@ Start with a read-only request to check the connection:
 
 ## Troubleshooting
 
-- **"A higher plan is required"**: MCP requires Standard or higher. Reconnect after changing plans.
+- **The app reports that the usage limit was reached**: on the Free plan, your AI app can use Ritomira up to 30 times a day. The count resets at midnight Japan time. Solo and Team have no limit, and a plan change takes effect right away without reconnecting.
 - **Drafts or scheduling are unavailable**: turn them on in Ritomira's settings, then reconnect.
 - **Asked to authenticate again**: reconnect from your app's MCP settings and sign in to Ritomira.
 

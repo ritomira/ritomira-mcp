@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-AI アプリを [Ritomira](https://ritomira.com) に MCP でつなぎます。Claude や ChatGPT などに X の投稿の成績を聞き、次の投稿の下書きや予約まで、チャットの中で進められます。
+AI アプリを [Ritomira](https://ritomira.com) に MCP でつなぎます。Claude や ChatGPT などに Instagram・Threads・Facebook・X などの投稿の成績を聞き、次の投稿の下書きや予約まで、チャットの中で進められます。
 
 このリポジトリにあるのは**接続の手順と設定の例だけ**です。MCP のサーバーは Ritomira が運営しているので、インストールや起動は要りません。
 
@@ -12,8 +12,9 @@ AI アプリを [Ritomira](https://ritomira.com) に MCP でつなぎます。Cl
 | 通信方式 | Streamable HTTP |
 | 認証 | OAuth（ブラウザで Ritomira にログイン。API キーは使いません） |
 | 公式の MCP Registry | [`com.ritomira/ritomira`](https://registry.modelcontextprotocol.io/) |
-| 対応する SNS | X。Instagram・Threads・Facebook ページは対応予定です |
-| プラン | Standard 以上。一部の分析（投稿のテーマ）は Pro 以上です。[料金](https://ritomira.com/pricing) |
+| 対応する SNS | Instagram・Threads・Facebook・X・LinkedIn・LINE・Bluesky・Mastodon。YouTube・TikTok・Pinterest は対応予定です |
+| サイトのデータ | Google アナリティクス（GA4）・Search Console |
+| プラン | 全プランで使えます。フリーは 1 日 30 回まで、ソロ・チームは上限がありません。[料金](https://ritomira.com/pricing) |
 
 ## 頼めること
 
@@ -21,12 +22,13 @@ AI アプリを [Ritomira](https://ritomira.com) に MCP でつなぎます。Cl
 - 「今月よく見られた投稿と、その共通点を教えて」
 - 「反応が多いのは何曜日の何時？」
 - 「うまくいった投稿をもとに下書きを3つ作って、いちばん良いものを木曜の9時に予約して」
+- 「先月、サイトに一番人を送った投稿はどれ？」
 
 ## 権限と安全
 
 - **最初は読み取りだけです。** つないだ直後は、投稿と分析を読むことしかできません。
 - **それ以上の操作は、ご自身でオンにします。** 下書きや予約などは、Ritomira の設定で接続ごとにオンにします。変えたあとは、AI アプリからつなぎ直してください。
-- **取り消せない操作は、人が承認します。** X での返信・フォロー、コメントへの返信、X の記事の公開は、AI アプリに出る確認の画面で、ご本人が承認します。確認の画面を出せないアプリからは、これらの操作はできません。
+- **取り消せない操作は、人が承認します。** X での返信・フォロー、投稿へのコメントへの返信、X の記事の即時公開は、AI アプリに出る確認の画面で、ご本人が承認します。確認の画面を出せないアプリからは、これらの操作はできません。
 - **いつでも切断できます。** Ritomira の設定から切断すると、次の呼び出しから使えなくなります。
 
 詳しくは[セキュリティとデータの扱い](https://ritomira.com/security)をご覧ください。
@@ -78,7 +80,7 @@ Codex で `/mcp` を開いて、つながっているかを確かめます。外
 
 ## つながらないとき
 
-- **「上位のプランが必要」と出る**：MCP は Standard 以上で使えます。プランを変えたら、つなぎ直してください。
+- **回数の上限に達したと出る**：フリーのプランでは、AI アプリから Ritomira を 1 日 30 回まで使えます。回数は日本時間の 0 時に戻ります。ソロ・チームは上限がなく、プランを変えると、つなぎ直さなくてもすぐに反映されます。
 - **下書きや予約が使えない**：Ritomira の設定でオンにしてから、つなぎ直してください。
 - **認証をもう一度求められる**：アプリの MCP の設定からつなぎ直し、Ritomira にログインしてください。
 
